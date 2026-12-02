@@ -130,8 +130,8 @@ Open any file in a browser and test with keyboard only:
 ### Automated check
 ```bash
 # Run axe-core on any component via CLI
-npx axe examples/components/date-picker.html
-npx axe examples/components/carousel.html
+npx @axe-core/cli@4.14.1 examples/components/date-picker.html
+npx @axe-core/cli@4.14.1 examples/components/carousel.html
 ```
 
 ---
