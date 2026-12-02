@@ -128,10 +128,15 @@ Open any file in a browser and test with keyboard only:
 - **TalkBack + Chrome** (Android)
 
 ### Automated check
+`@axe-core/cli` takes URLs: a path without a scheme becomes `http://<path>`, so serve the folder first and pass `localhost` URLs.
+
 ```bash
-# Run axe-core on any component via CLI
-npx @axe-core/cli@4.14.1 examples/components/date-picker.html
-npx @axe-core/cli@4.14.1 examples/components/carousel.html
+# Terminal 1, from the repository root: serve the examples (Python 3 standard library)
+python -m http.server 8000 --directory examples/components
+
+# Terminal 2: run axe-core on any component via CLI
+npx @axe-core/cli@4.14.1 http://localhost:8000/date-picker.html
+npx @axe-core/cli@4.14.1 http://localhost:8000/carousel.html
 ```
 
 ---
