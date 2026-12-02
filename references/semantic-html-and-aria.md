@@ -6,23 +6,23 @@ Native HTML elements first, then the ARIA roles, states and properties to use wh
 
 **Rule of thumb**: semantic HTML > ARIA. Only reach for ARIA when no native element provides the semantics.
 
-```html
-<header>       <!-- role=banner at top-level -->
-<nav aria-label="Primary">
-<main>         <!-- exactly one per page -->
-<aside>        <!-- role=complementary -->
-<footer>       <!-- role=contentinfo at top-level -->
-<section aria-labelledby="h">  <!-- region if labeled -->
-<article>
-<h1>…<h6>      <!-- never skip levels; one h1 per page -->
-<button type="button">   <!-- actions -->
-<a href="/x">            <!-- navigation -->
-<ul><li>        <dl><dt><dd>
-<table><caption><thead><th scope="col">
-<label for="id">  <fieldset><legend>
-<details><summary>        <!-- native disclosure -->
-<dialog>                  <!-- showModal(): page behind becomes inert; check Tab and Escape in your target browsers -->
-```
+| Element | Note |
+|---------|------|
+| `<header>` | role=banner at top-level |
+| `<nav aria-label="Primary">` | |
+| `<main>` | exactly one per page |
+| `<aside>` | role=complementary |
+| `<footer>` | role=contentinfo at top-level |
+| `<section aria-labelledby="h">` | region if labeled |
+| `<article>` | |
+| `<h1>…<h6>` | never skip levels; one h1 per page |
+| `<button type="button">` | actions |
+| `<a href="/x">` | navigation |
+| `<ul><li>` `<dl><dt><dd>` | |
+| `<table><caption><thead><th scope="col">` | |
+| `<label for="id">` `<fieldset><legend>` | |
+| `<details><summary>` | native disclosure |
+| `<dialog>` | `showModal()`: page behind becomes inert; check Tab and Escape in your target browsers |
 
 **Common mistake**: using `<div onclick>` for a button — breaks keyboard, SR, and focus. Always prefer `<button>`.
 

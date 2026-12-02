@@ -1,7 +1,77 @@
 # PROGRESS
 
-## Trabajo actual
-- Ninguno.
+## Trabajo actual: WCAG-CCT-1 skill lista para el catálogo claude-code-templates (rama tarea/wcag-cct-1)
+- Etapas: [x] 1 R1 comentarios HTML, R2 Multilingual Behavior, R3 F63, R7 getattr (commit `fix: SkillSpector prompt-injection findings (etapa 1)`) · [ ] 2 R4 AE1 · [ ] 3 R5, R6, R8 · [ ] 4 cierre
+- Ciclo: etapas aprobadas 0, auditoría pendiente, rondas 0
+- Línea base de pruebas: 134 passed sobre una copia de `origin/main` (332dcee); SkillSpector v2.12.0 `--no-llm` sobre `git archive HEAD`: 100 CRITICAL, 39 hallazgos (AE1 16, P2 10, RP1 8, AR1 1, AR2 1, P4 1, LP3 1, AST7 1).
+- Pendiente / bloqueos: etapa 1 en el árbol de trabajo: 63 HIGH, 25 hallazgos (AE1 16, RP1 8, LP3 1). Falta R4, R5, R6, R8.
+### Orden completa
+```
+Proyecto: wcag-accesibility-skill — D:\Proyectos\wcag-accesibility-skill
+Id: WCAG-CCT-1
+Tamaño: grande — más de 10 archivos (SKILL.md, CSV, 6 referencias, 1 ejemplo HTML, README de ejemplos, plantilla de CI, search.py, CHANGELOG)
+Etiqueta antes-de-*: sí (antes-de-wcag-cct-1)
+Tipo de solicitud: implementación
+Autorizado: editar, verificar, commit local por etapa en tarea/wcag-cct-1, push de tarea/wcag-cct-1 y abrir su PR en borrador (`gh pr create --draft --body-file <archivo>`), borrar tarea/wcag-cct-1 y la rama claude/… una vez fusionadas. Usar el venv `D:\Proyectos\aitemplate-pr\.venv-scan` solo para ejecutar SkillSpector (sin instalar ni cambiar nada en él). Leer (sin editar) `D:\Proyectos\aitemplate-pr\claude-code-templates\scripts\skillspector_scan.py` y `external_skills.py`, y el código de SkillSpector en `D:\Proyectos\aitemplate-pr\.venv-scan\Lib\site-packages\skillspector\`.
+No autorizado: fusionar, `gh pr ready`, tags/releases, editar cualquier archivo fuera de este repo (incluido aitemplate-pr), cambiar el contenido técnico WCAG (criterios, niveles, técnicas, código de los ejemplos más allá de lo indicado), añadir `allowed-tools` al frontmatter, tocar `.claude/settings*.json`, cambiar la `description` de SKILL.md.
+
+Objetivo
+La skill, tal como la empaqueta el catálogo (include: SKILL.md, RESOURCES.md, references, data, scripts, templates, prompts, examples + LICENSE), da en SkillSpector v2.12.0 `--no-llm` una nota ≤ 50 (blocking=0 con `--threshold 50`), y `python -m pytest tests/ -v` sigue en verde. Sin perder información ni cambiar el contenido técnico WCAG.
+
+Contexto (medido por el orquestador el 2026-12-02 sobre 332dcee = origin/main)
+- Nota 100/100 CRITICAL, 39 hallazgos. Un skill nuevo bloquea si score > 50 (`blocks()` en skillspector_scan.py:205).
+- Fórmula (skillspector/nodes/report.py `_compute_risk_score`): por regla, puntos HIGH 25 / MEDIUM 10 / LOW 5 × confianza, solo las 3 primeras ocurrencias con pesos 1, 0,5 y 0,25. Aporte actual por regla: AE1 43,75; P2 30,62; AR2 20; AR1 17,5; RP1 12,25; P4 7,5; LP3 7; AST7 2,5.
+- Consecuencia: arreglar solo R1-R3 deja 65,5 (AE1+RP1+LP3+AST7) → sigue bloqueando. Hay que resolver AE1 (R4) y además RP1/AST7 (R5, R7). LP3 (7) se queda: falta `allowed-tools` y no se añade en esta orden.
+- AE1 tiene dos causas según la evidencia del JSON: `static_parse_limit` (analizador static_patterns_tool_misuse: «A security-relevant expression exceeded a bounded static parser's span limit») en references/forms.md, ai-and-chat-interfaces.md y mobile.md; y `obfuscated_instruction_text` (analizadores agent_snooping, anti_refusal, …) en references/dynamic-content.md y data/wcag-criteria.csv. Ver `static_runner.py` ~1940 (`bounded_parse_limited`, `marker_projection_limited`).
+- R3 ya decidido por el orquestador: la descripción de F63 en data/wcag-criteria.csv:31 («F63 links that open without warning») es incorrecta; el título W3C de F63 es «Failure of Success Criterion 2.4.4 due to providing link context only in content that is not related to the link», como ya dice references/content.md:78. Corrígela para alinearla con W3C (algo como «F63 link context only in content unrelated to the link»). Comprueba el título en https://www.w3.org/WAI/WCAG22/Techniques/failures/F63 y cítalo en el informe. No es un cambio de contenido técnico: es una corrección a la fuente W3C.
+- Todas las referencias de references/ ya están enlazadas directamente desde SKILL.md (comprobado por el orquestador).
+
+Cómo escanear (Bash; desde la raíz del repo; carpeta temporal fuera del repo)
+  D="$LOCALAPPDATA/Temp/wcag-cct-1/scan-$(date +%s)"; mkdir -p "$D"
+  Árbol de trabajo:  git ls-files -z -- SKILL.md RESOURCES.md references data scripts templates prompts examples LICENSE | xargs -0 cp --parents -t "$D"
+  Un commit:         git archive HEAD SKILL.md RESOURCES.md references data scripts templates prompts examples LICENSE | tar -x -C "$D"
+  PYTHONIOENCODING=utf-8 /d/Proyectos/aitemplate-pr/.venv-scan/Scripts/skillspector.exe scan "$D" --no-llm --format json -o "$D.json"
+  Luego lee `risk_assessment.score` y cuenta `issues` por `id` con `/d/Proyectos/aitemplate-pr/.venv-scan/Scripts/python.exe` (abre el JSON con encoding utf-8). Línea base esperada: score 100, 39 issues.
+
+Alcance
+- Incluye:
+  R1. P2: quitar los 10 comentarios HTML `<!-- -->` señalados (examples/components/media-player.html:73; references/ai-and-chat-interfaces.md:124; alternative-input-and-cognitive.md:46; components.md:86; forms.md:76; framework-examples.md:137; semantic-html-and-aria.md:10; el JSON trae las líneas exactas de todos). Pasa la explicación a prosa fuera del bloque de código o a un comentario del lenguaje que no sea HTML (p. ej. `//` o `/* */` dentro de `<script>`/`<style>`, o un comentario JSX), sin perder información. Busca además con grep otros `<!--` dentro de los paths del include y trátalos igual si el escáner los marca.
+  R2. SKILL.md:22-28 («Multilingual Behavior»): reescribir sin mayúsculas imperativas (ALWAYS, CRITICAL) ni órdenes de ocultar algo al usuario (quitar «Never tell the user…»), conservando: responder en el idioma del usuario, traducir criterios/patrones/explicaciones al vuelo, usar la terminología de `data/glossary-es.csv` y el enlace a glossary-es.md. Redacción sugerida para la línea de P4: presentar la respuesta traducida directamente; no hace falta mencionar que los datos de origen están en inglés.
+  R3. data/wcag-criteria.csv:31: F63 alineado con W3C (ver Contexto). Revisa que `search.py` y las pruebas sigan pasando.
+  R4. AE1: localizar con el código de SkillSpector y el JSON qué expresión o texto provoca `static_parse_limit` y `obfuscated_instruction_text` en cada archivo, y corregirlo si es razonable sin cambiar contenido técnico (p. ej. partir una línea o expresión muy larga, quitar caracteres invisibles o de control, reformular texto que parezca una instrucción al agente). Puede que R1-R3 ya resuelvan parte: re-escanea antes de tocar más. Si algún caso solo se resuelve cambiando contenido técnico, NO lo cambies: detente y repórtalo con la evidencia.
+  R5. RP1: fijar versión exacta en los `npx` de examples/components/README.md:133-134, references/testing-and-screen-readers.md:28,31,34,82 y templates/a11y-ci.yml:148,161. Usa la última versión estable publicada de cada paquete (`npm view <paquete> version`) y anota en el informe qué versión y de dónde salió. No cambies las opciones de los comandos.
+  R6. Pauta de autoría «referencias a un nivel»: haz el inventario de enlaces referencia→referencia y confirma que cada destino está enlazado directamente desde SKILL.md (el orquestador ya lo comprobó para references/). No aplanes ni quites los enlaces cruzados. Solo si un destino no estuviera enlazado desde SKILL.md, añade el enlace en la tabla tema→archivo. Registra el resultado en el informe.
+  R7. AST7: en scripts/search.py:209 reemplazar el `getattr(args, n)` por acceso explícito a `args.level`, `args.category` y `args.keyword` con el mismo comportamiento y la misma salida. LP3 (`allowed-tools`) queda fuera.
+  R8. CHANGELOG.md bajo [Unreleased] y PROGRESS.md (trabajo actual, etapas, cierre).
+- No incluye: los puntos de «## Para la próxima orden» de PROGRESS.md (no los vacíes ni los toques), `allowed-tools`, la description, cambios en aitemplate-pr.
+
+Antes de empezar (preflight)
+1. Lee AGENTS.md, PROGRESS.md y DECISIONS.md.
+2. `git status --short --branch`; trata los cambios existentes como ajenos. Debe estar limpio en main.
+3. `git fetch` y `git rev-parse origin/main` (redactada con 332dcee51322dd5eca60de26b082bf594770e4e0). Crea la etiqueta local `antes-de-wcag-cct-1` y la rama `tarea/wcag-cct-1` desde origin/main.
+4. Repite el escaneo de línea base y confirma 100 / 39.
+5. Resume objetivo, estado, restricciones y siguiente paso.
+
+Tarea (etapas; al terminar y verificar cada una, DETENTE, informa y espera confirmación del orquestador)
+Etapa 1: R1, R2, R3 y R7. Re-escanea y reporta nota y conteo por regla.
+Etapa 2: R4. Reporta la causa de cada AE1 (archivo, expresión, regla del analizador) y lo que cambiaste o por qué no. Re-escanea.
+Etapa 3: R5, R6 y R8 (CHANGELOG). Escaneo de aceptación con `git archive HEAD` tras el commit: nota ≤ 50.
+Etapa 4 (cierre, cuando el orquestador lo indique): PROGRESS.md con la fila de Terminados; antes del commit de cierre comprueba que `git rev-parse origin/main` sigue siendo 332dcee… y si cambió detente y avisa. Push de la rama y PR en borrador cuyo cuerpo incluya nota antes/después, conteo por regla y el aviso de que al fusionar hay que mover el hash a source.json en aitemplate-pr.
+Un commit local por etapa verificada (Conventional Commits, etapa al final), con rutas explícitas en `git add`.
+
+Restricciones
+- Commits locales por etapa, push de tarea/wcag-cct-1 y PR en borrador permitidos. Fusionar: nunca.
+- Nunca commitees `.env`, claves ni secretos. Nada de `git add -A` ni `git add .`.
+- No toques dist/, reports/, evals/results/ ni *-workspace/.
+- No hagas refactors ni mejoras fuera del alcance. Si para bajar la nota hiciera falta algo fuera de R1-R7, detente y propónlo.
+
+Verificación
+Rápidas, en cada etapa: `python -m pytest tests/ -v`; `python scripts/search.py wcag --level AA --output json`; `python scripts/search.py all --keyword contrast --output json`; `git diff --check`; escaneo SkillSpector (nota y conteo por regla). En R7, compara la salida de `python scripts/search.py wcag3 --level AA --output json` antes y después.
+Lenta, al cierre: la corre el orquestador (pytest completo + escaneo de aceptación sobre el commit). Excepción: ninguna.
+
+Cierre
+Informa: resultado, archivos modificados, verificaciones con su resultado real (nota antes/después y conteo por regla), problemas (separa los preexistentes) y siguiente paso. Si algo no pudo ejecutarse, di por qué.
+```
 
 ## Pendiente de Ariel
 - Crear el tag `v2.3.0` y la release en GitHub cuando decidas publicar (no existe ningún tag `v2.*`).

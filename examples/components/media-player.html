@@ -70,22 +70,6 @@
   so AD shows the description cues as text (a text alternative); the sample cue is a placeholder, not a description of the demo video.
 </p>
 
-<!--
-  WCAG KEY POINTS:
-  1. 1.2.2 Captions (Prerecorded): <track kind="captions"> provided.
-  2. 1.2.3 / 1.2.5 Audio Description: text-based AD only. The AD button shows the active cue of the
-     descriptions track in a visible box and announces it; there is no narrated audio track, and the
-     sample cue does not describe the demo video. A real implementation needs a described audio/video version.
-     The poster is an inline SVG (no third-party host).
-  3. 2.1.1 Keyboard: Custom controls are native buttons and ranges, so they work with the keyboard
-     (no custom Space/Enter/arrow shortcuts on the player itself).
-  4. 2.4.7 Focus Visible: High contrast focus rings on all controls.
-  5. 4.1.2 Name, Role, Value: Buttons have aria-labels, sliders have aria-valuetext.
-     2.5.3 Label in Name: CC and AD accessible names start with their visible text.
-  6. Toggle buttons use ONE form: fixed label + aria-pressed (CC, AD), or a label that
-     changes with no aria-pressed (Play/Pause, Mute/Unmute). Never both at once.
--->
-
 <div class="player-wrapper" role="region" aria-label="Video Player">
   <video id="video" crossorigin="anonymous" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='640' height='360' fill='%23111827'/%3E%3Ctext x='320' y='190' fill='%23ffffff' font-family='sans-serif' font-size='32' text-anchor='middle'%3EVideo poster%3C/text%3E%3C/svg%3E">
     <!-- Provide actual video source here -->
@@ -124,6 +108,21 @@
 <div id="sr-announcer" class="sr-only" aria-live="polite"></div>
 
 <script>
+/*
+  WCAG KEY POINTS:
+  1. 1.2.2 Captions (Prerecorded): <track kind="captions"> provided.
+  2. 1.2.3 / 1.2.5 Audio Description: text-based AD only. The AD button shows the active cue of the
+     descriptions track in a visible box and announces it; there is no narrated audio track, and the
+     sample cue does not describe the demo video. A real implementation needs a described audio/video version.
+     The poster is an inline SVG (no third-party host).
+  3. 2.1.1 Keyboard: Custom controls are native buttons and ranges, so they work with the keyboard
+     (no custom Space/Enter/arrow shortcuts on the player itself).
+  4. 2.4.7 Focus Visible: High contrast focus rings on all controls.
+  5. 4.1.2 Name, Role, Value: Buttons have aria-labels, sliders have aria-valuetext.
+     2.5.3 Label in Name: CC and AD accessible names start with their visible text.
+  6. Toggle buttons use ONE form: fixed label + aria-pressed (CC, AD), or a label that
+     changes with no aria-pressed (Play/Pause, Mute/Unmute). Never both at once.
+*/
 (function() {
   const video = document.getElementById('video');
   const playBtn = document.getElementById('play-btn');

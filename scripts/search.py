@@ -206,7 +206,15 @@ WCAG3_NOTICE = {
 
 
 def cmd_wcag3(args: argparse.Namespace) -> None:
-    ignored = [f"--{n}" for n in ("level", "category", "keyword") if getattr(args, n)]
+    ignored = [
+        flag
+        for flag, value in (
+            ("--level", args.level),
+            ("--category", args.category),
+            ("--keyword", args.keyword),
+        )
+        if value
+    ]
     if args.output == "json":
         print_json({**WCAG3_NOTICE, "ignored_arguments": ignored}, args.export)
         return

@@ -72,9 +72,9 @@ Look any of them up with `python scripts/search.py wcag --id <id>`. Status messa
 - **Technique.** Put the format and an example in text (G89). Instructions that apply to the whole form or a group go before it (G184). Connect an instruction to its field with `aria-describedby` (ARIA1) so it is read with the field.
 - **Guidance.** Place the instruction before the field in reading order (between label and field, or in the label), not only after it or in a tooltip. Instructions must not rely only on shape, position or color, for example "the field on the right" or "the fields in red" (1.3.3 Sensory Characteristics, A, 2.0; see also 1.4.1).
 
+In the fragment below, `autocomplete="bday"` autofills a valid date string such as 1955-06-08 (HTML autofill table), so the instruction asks for that same format.
+
 ```html
-<!-- autocomplete="bday" autofills a valid date string such as 1955-06-08 (HTML autofill table),
-     so the instruction asks for that same format. -->
 <label for="dob">Date of birth</label>
 <p id="dob-hint">Use the format YYYY-MM-DD, for example 1990-03-07.</p>
 <input id="dob" name="dob" type="text" autocomplete="bday"

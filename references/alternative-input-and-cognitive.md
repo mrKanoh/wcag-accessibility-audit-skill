@@ -42,11 +42,15 @@ Users with motor disabilities may use input methods beyond keyboard and mouse. D
 - Prefer labels that tell repeated controls apart when their context does not (for example several "Learn more" links); this is a usability recommendation for voice control, not a WCAG uniqueness requirement (see `references/form-labels-and-names.md`)
 - `aria-label` must contain the visible text, not replace it
 
-```html
-<!-- ❌ Label in Name failure: aria-label replaces visible text -->
-<button aria-label="Course details">Learn more</button>
+❌ Label in Name failure: `aria-label` replaces visible text.
 
-<!-- ✅ aria-label extends visible text -->
+```html
+<button aria-label="Course details">Learn more</button>
+```
+
+✅ `aria-label` extends visible text.
+
+```html
 <button aria-label="Learn more about HTML Semántico">Learn more</button>
 ```
 
