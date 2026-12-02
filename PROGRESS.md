@@ -1,10 +1,10 @@
 # PROGRESS
 
 ## Trabajo actual: WCAG-CCT-1 skill lista para el catálogo claude-code-templates (rama tarea/wcag-cct-1)
-- Etapas: [x] 1 R1 comentarios HTML, R2 Multilingual Behavior, R3 F63, R7 getattr (commit `fix: SkillSpector prompt-injection findings (etapa 1)`) · [ ] 2 R4 AE1 · [ ] 3 R5, R6, R8 · [ ] 4 cierre
-- Ciclo: etapas aprobadas 0, auditoría pendiente, rondas 0
+- Etapas: [x] 1 R1 comentarios HTML, R2 Multilingual Behavior, R3 F63, R7 getattr (commit b2717f0) · [x] 2 R4 AE1 (commit `fix: SkillSpector analysis-evasion findings (etapa 2)`) · [ ] 3 R5, R6, R8 · [ ] 4 cierre
+- Ciclo: etapas aprobadas 1, auditoría pendiente, rondas 0
 - Línea base de pruebas: 134 passed sobre una copia de `origin/main` (332dcee); SkillSpector v2.12.0 `--no-llm` sobre `git archive HEAD`: 100 CRITICAL, 39 hallazgos (AE1 16, P2 10, RP1 8, AR1 1, AR2 1, P4 1, LP3 1, AST7 1).
-- Pendiente / bloqueos: etapa 1 en el árbol de trabajo: 63 HIGH, 25 hallazgos (AE1 16, RP1 8, LP3 1). Falta R4, R5, R6, R8.
+- Pendiente / bloqueos: etapa 1: 63 HIGH, 25 hallazgos (AE1 16, RP1 8, LP3 1); etapa 2 en el árbol de trabajo: 19 LOW, 9 hallazgos (RP1 8, LP3 1). Falta R5, R6, R8.
 ### Orden completa
 ```
 Proyecto: wcag-accesibility-skill — D:\Proyectos\wcag-accesibility-skill

@@ -164,7 +164,7 @@ The fragment below validates on submit, fills the summary with links, gives the 
     list.replaceChildren();
     for (const rule of rules) {
       const field = document.getElementById(rule.id);
-      const error = document.getElementById(`${rule.id}-error`);
+      const error = document.getElementById(rule.id + '-error');
       // Remember the field's own description (hint) once, before adding the error id.
       field.dataset.hint ??= field.getAttribute('aria-describedby') ?? '';
       const describedBy = [field.dataset.hint];
@@ -174,13 +174,13 @@ The fragment below validates on submit, fills the summary with links, gives the 
         error.textContent = '';
         field.removeAttribute('aria-invalid');
       } else {
-        error.textContent = `Error: ${rule.message}`;
+        error.textContent = 'Error: ' + rule.message;
         error.hidden = false;
         field.setAttribute('aria-invalid', 'true');
         describedBy.push(error.id);
 
         const link = document.createElement('a');
-        link.href = `#${rule.id}`;
+        link.href = '#' + rule.id;
         link.textContent = rule.message;
         link.addEventListener('click', (e) => {
           e.preventDefault();

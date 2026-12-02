@@ -212,7 +212,7 @@ function CourseCard({ title, instructor, isCompleted }: Props) {
   return (
     <View
       accessible={true}                          // combine into single focus
-      accessibilityLabel={`${title}, by ${instructor}`}
+      accessibilityLabel={title + ', by ' + instructor}
       accessibilityHint={isCompleted ? undefined : 'Double-tap to open course'}
       accessibilityRole="button"
       accessibilityState={{ selected: isCompleted }}

@@ -134,6 +134,7 @@ Do not disable the submit button while the form is invalid: a disabled button hi
   </menu>
 </dialog>
 ```
+
 `showModal()` makes the page behind inert. Initial focus follows the HTML dialog focusing steps (an autofocus element, else the dialog's focus delegate, else the dialog). On close, the HTML spec's close steps restore focus to the element that was focused before opening (html.spec.whatwg.org, interactive elements, checked 2026-11), but MDN does not state it: verify Tab, Escape, initial focus and focus return in your target browsers, and choose the initial focus for your content and task. `closedby="any"` (light dismiss) has limited browser support: check it before relying on it. Not compiled.
 
 ### Astro — Accessible island with ARIA

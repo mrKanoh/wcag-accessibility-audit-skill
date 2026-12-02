@@ -197,7 +197,7 @@ Tested with keyboard in a Chromium browser (2026-11-15): Enter sends, Shift+Ente
 
   // Stand-in for a real streaming API: yields words with a delay and honors abort.
   async function* streamReply(prompt, signal) {
-    const words = `You asked: "${prompt}". This is a simulated reply.`.split(' ');
+    const words = ('You asked: "' + prompt + '". This is a simulated reply.').split(' ');
     for (const word of words) {
       await new Promise((resolve, reject) => {
         const timer = setTimeout(resolve, 150);
