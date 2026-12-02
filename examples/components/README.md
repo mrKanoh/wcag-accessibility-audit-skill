@@ -132,7 +132,7 @@ Open any file in a browser and test with keyboard only:
 
 ```bash
 # Terminal 1, from the repository root: serve the examples (Python 3 standard library)
-python -m http.server 8000 --directory examples/components
+python -m http.server 8000 --bind 127.0.0.1 --directory examples/components
 
 # Terminal 2: run axe-core on any component via CLI
 npx @axe-core/cli@4.14.1 http://localhost:8000/date-picker.html
