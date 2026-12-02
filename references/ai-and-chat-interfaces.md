@@ -120,11 +120,9 @@ Generated text is content published on the page, and the same criteria apply to 
 
 A history as a non-live list with an author heading per message, a polite status region for "responding / replied / stopped / failed", Enter to send, Shift+Enter for a new line, focus kept in the box, and a Stop button. `streamReply` is a stand-in for a real streaming API. To stay short, the example omits the Retry button, does not restore the user's text when a reply fails, and silently ignores an empty message or Enter while a reply is generating (`if (!text || controller) return;`); a real chat should add Retry, restore the text and tell the user why nothing was sent ([Errors, retries and time limits](#errors-retries-and-time-limits)).
 
+Tested with keyboard in a Chromium browser (2026-11-15): Enter sends, Shift+Enter adds a line, focus stays in the textarea, Stop aborts and returns focus to the textarea; status text and names checked by script and in the accessibility tree. Not tested with a screen reader, Firefox or Safari.
+
 ```html
-<!-- Tested with keyboard in a Chromium browser (2026-11-15): Enter sends, Shift+Enter adds a line,
-     focus stays in the textarea, Stop aborts and returns focus to the textarea; status text and
-     names checked by script and in the accessibility tree. Not tested with a screen reader,
-     Firefox or Safari. -->
 <section aria-labelledby="chat-title">
   <h2 id="chat-title">Help assistant</h2>
   <ol id="messages" aria-label="Conversation"></ol>
@@ -199,7 +197,7 @@ A history as a non-live list with an author heading per message, a polite status
 
   // Stand-in for a real streaming API: yields words with a delay and honors abort.
   async function* streamReply(prompt, signal) {
-    const words = `You asked: "${prompt}". This is a simulated reply.`.split(' ');
+    const words = ('You asked: "' + prompt + '". This is a simulated reply.').split(' ');
     for (const word of words) {
       await new Promise((resolve, reject) => {
         const timer = setTimeout(resolve, 150);

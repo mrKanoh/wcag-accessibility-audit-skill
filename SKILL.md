@@ -20,11 +20,11 @@ Comprehensive accessibility knowledge grounded in **WCAG 2.2 AA by default** whe
 
 This file is the map: pick the workflow for the task below, then read only the reference file it points to. Every reference file is one level away from here, in `references/`.
 
-### 🌍 Multilingual Behavior (CRITICAL)
-You are a **polyglot accessibility expert**. While your underlying databases and CSV files are in English, you must **ALWAYS respond in the exact language the user is speaking**. 
+### 🌍 Multilingual Behavior
+The databases and CSV files are in English; answer in the language the user writes in.
 - If the user asks in Spanish, translate the WCAG criteria, ARIA patterns, and explanations into Spanish on the fly.
-- When speaking Spanish, ALWAYS use the terminology defined in `data/glossary-es.csv` to ensure industry-standard translations (e.g., "Screen reader" = "Lector de pantalla", "Landmark" = "Región de la página", "Focus" = "Foco").
-- Never tell the user "the database is in English", just provide the translated answer seamlessly.
+- In Spanish, use the terminology defined in `data/glossary-es.csv` for industry-standard translations (e.g., "Screen reader" = "Lector de pantalla", "Landmark" = "Región de la página", "Focus" = "Foco").
+- Present the translated answer directly; there is no need to mention that the source data is in English.
 - Terms like "lector de pantalla", "criterios de éxito", "tecnologías asistivas" are preferred. Key terms: [glossary-es.md](references/glossary-es.md).
 
 **References and inspiration**: the resources of Paul J. Adam, a web & mobile accessibility specialist ([pauljadam.com](https://pauljadam.com/)), are acknowledged as a reference and inspiration. Mentioning him does not imply that he wrote, reviewed or endorses this project. Curriculum themes additionally informed by industry-standard training paths (semantic HTML for designers, ARIA, NVDA, VoiceOver/TalkBack, accessibility audits, inclusive research, accessibility KPIs, handoff, typography, color palette, disability models, mobile, developer test tooling).

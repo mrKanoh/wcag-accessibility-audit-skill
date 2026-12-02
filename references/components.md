@@ -82,14 +82,21 @@ When to validate, when to use `role="alert"`, and an error summary with focus ma
 ```
 
 ### Accessible Button vs. Link (WCAG 2.2 friendly)
+Action → button. Toggle: fixed label + `aria-pressed`.
+
 ```html
-<!-- Action → button. Toggle: fixed label + aria-pressed -->
 <button type="button" aria-pressed="false">Like</button>
+```
 
-<!-- Navigation → link -->
+Navigation → link.
+
+```html
 <a href="/dashboard">Dashboard</a>
+```
 
-<!-- Icon button (always needs accessible name) -->
+Icon button (always needs accessible name).
+
+```html
 <button aria-label="Delete item">
   <svg aria-hidden="true" focusable="false">…</svg>
 </button>

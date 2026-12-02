@@ -25,13 +25,13 @@ Recipes for automated checks (CLI, unit, end-to-end, Storybook, CI) and quicksta
 
 ```bash
 # axe-core CLI
-npx @axe-core/cli https://example.com --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa
+npx @axe-core/cli@4.14.1 https://example.com --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa
 
 # pa11y (wraps axe + HTML_CodeSniffer)
-npx pa11y https://example.com --standard WCAG2AA
+npx pa11y@10.0.0 https://example.com --standard WCAG2AA
 
 # Lighthouse
-npx lighthouse https://example.com --only-categories=accessibility
+npx lighthouse@13.6.0 https://example.com --only-categories=accessibility
 ```
 
 ### Jest + Testing Library + jest-axe
@@ -79,7 +79,7 @@ export default { addons: ['@storybook/addon-a11y'] };
   run: |
     npm ci
     npm test -- --testPathPatterns=a11y   # Jest 30 flag (plural); Jest 29 and older: --testPathPattern
-    npx playwright test --grep @a11y
+    npm exec -- playwright test --grep @a11y
 ```
 
 > Reminder: automated scans catch ~20–40% of issues. Always pair with keyboard and real AT.

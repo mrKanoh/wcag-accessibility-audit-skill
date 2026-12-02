@@ -58,7 +58,7 @@ Definitions from WAI-ARIA 1.2:
 | `aria-live="assertive"` | updates "have the highest priority"; assistive technologies "could potentially clear the speech queue of previous updates" | — | Rarely: "Authors SHOULD NOT use the assertive value unless the interruption is imperative" |
 | `aria-live="off"` (default) | updates not presented "unless the user is currently focused on that region" | — | Regions that should stay quiet |
 | `aria-atomic` | whether assistive technologies "present all, or only parts of, the changed region"; default `false` (only the changed nodes) | — | `true` when the whole message must be read together |
-| `aria-busy` | when `true`, assistive technologies "MAY ignore changes to content owned by that element"; default `false` | — | Batching several DOM changes into one update |
+| `aria-busy` | when `true`, assistive technologies “MAY ignore changes to content owned by that element”; default `false` | — | Batching several DOM changes into one update |
 
 - **`alert` does not need focus.** ARIA 1.2: neither authors nor user agents are required to manage focus to an alert, and "authors SHOULD NOT require users to close an alert". The APG Alert pattern adds that alerts "do not affect keyboard focus", that designers should avoid alerts "that disappear automatically", and should limit their frequency.
 - **Do not overuse `assertive` or `alert`.** It interrupts whatever the user is doing. Reserve it for errors and time-critical warnings; use `status` for everything else.
