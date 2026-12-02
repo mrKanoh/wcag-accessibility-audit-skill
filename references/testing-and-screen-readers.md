@@ -79,7 +79,7 @@ export default { addons: ['@storybook/addon-a11y'] };
   run: |
     npm ci
     npm test -- --testPathPatterns=a11y   # Jest 30 flag (plural); Jest 29 and older: --testPathPattern
-    npx playwright@1.65.2 test --grep @a11y
+    npm exec -- playwright test --grep @a11y
 ```
 
 > Reminder: automated scans catch ~20–40% of issues. Always pair with keyboard and real AT.
