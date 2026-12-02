@@ -22,6 +22,7 @@
 - Verificar con lector de pantalla, Firefox y Safari los ejemplos corregidos en WCAG-MIN-1 (región viva única del carrusel con `aria-hidden`, anuncio de los cues de AD, foco del contenedor con scroll de `data-grid.html`, nombres de los `treeitem`). Solo se probó con teclado en el navegador integrado.
 
 ## Terminados
+- 2026-12-02 WCAG-PROG-1 — filas de «Terminados» acortadas a 300 caracteres como máximo; WCAG-README-1 pasa a `progress/archivo.md` · `tarea/wcag-prog-1` · rondas 0 · auditor no hubo · pendiente: nada
 - 2026-12-02 WCAG-CCT-1 — SkillSpector 100→7 (solo LP3) para el catálogo, sin cambiar contenido WCAG · `tarea/wcag-cct-1` · rondas 1 · auditor Fable 0/1/4, 2 pasadas · pendiente: B2 wait-on sin versión, B3, B4, axe-cli sin ejecutar, LP3 (Ariel)
 - 2026-11-16 WCAG-EVALS-1 — 20 evals por significado, eval 4 rehecha; activación no concluyente (control 0/3) · commits 05cd286…c26455d · rondas 1 · auditor Opus 0/2/6, 2 pasadas · pendiente: re-medir activación
 - 2026-11-15 WCAG-CONTENT-1 — seis referencias nuevas con criterios por ID, nivel y versión; enlaces desde `SKILL.md` y README · `tarea/wcag-content-1` · rondas 1 · auditor Fable 0/1/8, 2 pasadas · pendiente: `role="alert"` en `components.md`; lector de pantalla, Firefox y Safari
@@ -31,4 +32,3 @@
 - 2026-11-14 WCAG-FIX-1 — fragmentos de código corregidos o rotulados «No compilado» · `tarea/wcag-fix-1` · rondas 1 · auditor Opus 1/4/9, 2 pasadas · pendiente: workflow de CI sin ejecutar en GitHub; fragmentos móviles y de frameworks sin compilar
 - 2026-11-09 WCAG-MIN-1 — ejemplos conformes con el APG vigente (tree-view, data-grid, carrusel, toast, reproductor) · `tarea/wcag-min-1` · rondas 1 · auditor Opus 0/1/5, 1 pasada · pendiente: lectores de pantalla, Firefox y Safari
 - 2026-11-06 WCAG-REL-1 — `.gitignore` ignora `.env.*` con excepción; `CHANGELOG.md` y `pyproject.toml` a 2.3.0 · `tarea/wcag-rel-1` · rondas 0 · auditor no hubo · pendiente: tag `v2.3.0` y release en GitHub (Ariel)
-- 2026-12-02 WCAG-PROG-1 — filas de «Terminados» acortadas a 300 caracteres como máximo; WCAG-README-1 pasa a `progress/archivo.md` · `tarea/wcag-prog-1` · rondas 0 · auditor no hubo · pendiente: nada
