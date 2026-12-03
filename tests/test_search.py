@@ -544,7 +544,8 @@ class TestKeywordIgnoresVersions:
             # (filas del Reino Unido, EN 301 549 v4.1.1 y la regla del Título II mencionan 2.2).
             # WCAG-LEGAL-1 añadió la mención de Nueva York (la política NYS-P08-005 exige WCAG 2.2 AA): legal pasa de 4 a 5 con "2.2".
             # Perú no la cita: su fuente no nombra la versión de WCAG.
-            ("2.1", {"wcag": 7, "aria": 4, "tools": 1, "glossary": 1, "legal": 16, "resources": 2, "cognitive": 3}),
+            # WCAG-LEGAL-1 añadió la mención de Irlanda (la NDA equipara EN 301 549 v3.2.1 con WCAG 2.1 AA): legal pasa de 16 a 17 con "2.1".
+            ("2.1", {"wcag": 7, "aria": 4, "tools": 1, "glossary": 1, "legal": 17, "resources": 2, "cognitive": 3}),
             ("2.2", {"wcag": 5, "aria": 1, "handoff": 1, "glossary": 1, "legal": 5, "resources": 7, "cognitive": 7}),
         ],
     )
