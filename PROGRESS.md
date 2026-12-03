@@ -16,11 +16,11 @@
 - Probar con lector de pantalla, Firefox y Safari los dos fragmentos probados solo con teclado en Chromium en WCAG-CONTENT-1 (resumen de errores de `references/forms.md`, ejemplo de chat de `references/ai-and-chat-interfaces.md`) y el `announce()` sin probar de `references/dynamic-content.md`.
 - `CONTRIBUTING.md:248` pide «avoid adding arbitrary line limits», en tensión con el objetivo de `SKILL.md` de menos de 500 líneas (WCAG-STRUCT-1 solo tocó las líneas 255-257 por orden).
 - Filas de `data/legal-framework.csv` con «not re-verified» (18: California, Nueva York, Canadá, Ontario, Australia, Japón, Israel, Chile, Argentina, Brasil, Colombia, Perú, España, India, Corea del Sur, Irlanda, Alemania y Francia): verificar con fuente oficial. Pendiente también la cita de EN 301 549 v4.1.1 en el Diario Oficial de la UE y el texto de la Directiva 2016/2102.
-- `scripts/search.py legal --jurisdiction`: alias en español (Estados Unidos, Reino Unido, Unión Europea, México con tilde, «Espana» sin tilde, Alemania, Francia, Japón, Corea del Sur) devuelven 0 filas porque el CSV está en inglés; ya pasaba en `main`.
 - `examples/components/tree-view.html`: el hook de diseño marca «jerarquía tipográfica plana» (excluido de WCAG-MIN-1 por orden; es decisión de diseño, no de accesibilidad).
 - Verificar con lector de pantalla, Firefox y Safari los ejemplos corregidos en WCAG-MIN-1 (región viva única del carrusel con `aria-hidden`, anuncio de los cues de AD, foco del contenedor con scroll de `data-grid.html`, nombres de los `treeitem`). Solo se probó con teclado en el navegador integrado.
 
 ## Terminados
+- 2026-12-02 WCAG-ALIAS-1 — `legal --jurisdiction` sin tildes y con nombres en español (Estados Unidos, Reino Unido, Unión Europea, Alemania…) · `tarea/wcag-alias-1` · rondas 1 · auditor Opus 0/0/5, 1 pasada · pendiente: nada
 - 2026-12-02 WCAG-ALERT-1 — `role="alert"` quitado del error ya presente al cargar en el fragmento de `components.md` (forms.md y APG Alert) · `tarea/wcag-alert-1` · rondas 0 · auditor no hubo · pendiente: nada
 - 2026-12-02 WCAG-PROG-1 — filas de «Terminados» acortadas a 300 caracteres como máximo; WCAG-README-1 pasa a `progress/archivo.md` · `tarea/wcag-prog-1` · rondas 0 · auditor no hubo · pendiente: nada
 - 2026-12-02 WCAG-CCT-1 — SkillSpector 100→7 (solo LP3) para el catálogo, sin cambiar contenido WCAG · `tarea/wcag-cct-1` · rondas 1 · auditor Fable 0/1/4, 2 pasadas · pendiente: B2 wait-on sin versión, B3, B4, axe-cli sin ejecutar, LP3 (Ariel)
@@ -30,4 +30,3 @@
 - 2026-11-15 WCAG-MISC-1 — `search.py legal --jurisdiction` resuelve alias y coincide por palabra completa; nodo seleccionado de `tree-view.html` con contraste · `tarea/wcag-misc-1` · rondas 1 · auditor Opus 0/1/5, 2 pasadas · pendiente: `forced-colors` sin emular; 18 filas legales sin verificar
 - 2026-11-15 WCAG-NORM-1 — WCAG 2.2 AA por defecto (2.1 solo si una ley lo exige), marco legal verificado a 2026-11-15 · `tarea/wcag-norm-1` · rondas 2 · auditor Opus 0/2/6, 2 pasadas · pendiente: 18 filas legales «not re-verified»; cita EN 301 549 v4.1.1 en el DOUE
 - 2026-11-14 WCAG-FIX-1 — fragmentos de código corregidos o rotulados «No compilado» · `tarea/wcag-fix-1` · rondas 1 · auditor Opus 1/4/9, 2 pasadas · pendiente: workflow de CI sin ejecutar en GitHub; fragmentos móviles y de frameworks sin compilar
-- 2026-11-09 WCAG-MIN-1 — ejemplos conformes con el APG vigente (tree-view, data-grid, carrusel, toast, reproductor) · `tarea/wcag-min-1` · rondas 1 · auditor Opus 0/1/5, 1 pasada · pendiente: lectores de pantalla, Firefox y Safari
