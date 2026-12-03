@@ -49,3 +49,10 @@
 - (d) Comando de proyecto en `.claude/commands/`: **sigue cargándose** (`probe-cmd-act2` está en `slash_commands` con `project` y con `project,local`).
 - (e) Autenticación: **funciona** (`apiKeySource: none`, es decir, sesión OAuth; respuesta sin error en las tres variantes).
 - `project,local` no cambia nada respecto de `project`. La opción no aísla el `CLAUDE.md` global, así que el criterio de ACT-2 («(a) y (b) excluidos») no se cumple; sigue sin medirse sin ese archivo. Sin cambios en `evals/harness/`.
+
+### Etapa 1b: `CLAUDE_CONFIG_DIR` (WCAG-ACT-2)
+- Carpeta de configuración vacía `$LOCALAPPDATA/Temp/wcag-act-2/config`, fuera del repo y de `~/.claude`. Antes del inicio de sesión, `claude -p` desde la carpeta neutral respondió «Not logged in · Please run /login» (código 1): la variable sí aísla la autenticación. Ariel inició sesión ahí (no se copió ni leyó ninguna credencial).
+- Evidencia con la variable, sin `--setting-sources`, misma sonda: (a) **`CLAUDE.md` global SÍ se carga**: la sonda contestó «español neutro con “tú”, voseo prohibido». No hay otro `CLAUDE.md` en la ruta de la carpeta neutral ni en sus ancestros; el único es `~/.claude/CLAUDE.md`. Causa sin determinar: es una suposición que el proceso lo lee de una ruta fija de `~/.claude` o que otro mecanismo lo inyecta, sin comprobar.
+- (b) Skills de usuario: excluidas (las seis propias de Ariel no aparecen). (c) Skills de plugins: excluidas (plugins 3, `cc-plugin-*`). Skills 36: las 22 integradas más 14 `anthropic-skills:*` (con `--setting-sources` eran 0 de estas). (d) `probe-cmd-act2` se carga. (e) `apiKeySource: none`, sesión funciona, sin error.
+- Colaterales: `settings.json` de la carpeta solo trae `theme`, sin `language`; 7 MCP de claude.ai siguen listados (Gmail «needs-auth», el resto «pending»); sin avisos de confianza en `-p`.
+- Criterio no cumplido por (a). Con `CLAUDE_CONFIG_DIR` la medición tampoco queda libre del `CLAUDE.md` global; no se siguió con las etapas 2 y 3.
