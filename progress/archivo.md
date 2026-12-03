@@ -2,6 +2,7 @@
 
 Filas que salieron de «Terminados» en `PROGRESS.md` (se conservan allí las 10 últimas), la más reciente primero.
 
+- 2026-11-14 WCAG-FIX-1 — fragmentos de código corregidos o rotulados «No compilado» · `tarea/wcag-fix-1` · rondas 1 · auditor Opus 1/4/9, 2 pasadas · pendiente: workflow de CI sin ejecutar en GitHub; fragmentos móviles y de frameworks sin compilar
 - 2026-11-09 WCAG-MIN-1 — ejemplos conformes con el APG vigente (tree-view, data-grid, carrusel, toast, reproductor) · `tarea/wcag-min-1` · rondas 1 · auditor Opus 0/1/5, 1 pasada · pendiente: lectores de pantalla, Firefox y Safari
 - 2026-11-06 WCAG-REL-1 — `.gitignore` ignora `.env.*` con excepción; `CHANGELOG.md` y `pyproject.toml` a 2.3.0 · `tarea/wcag-rel-1` · rondas 0 · auditor no hubo · pendiente: tag `v2.3.0` y release en GitHub (Ariel)
 - 2026-11-06 WCAG-README-1 — comprobación de `README.md` y `README-es.md`: estructura, tablas, enlaces relativos (todos existen), cifras (59 registros del catálogo: 50 con etiqueta 2.1, 9 exactamente 2.2, 24 AA, 3 AAA; 8 ejemplos; 12 prompts; 15 recursos MCP; 14 bases), comandos de `search.py` del README ejecutados, y pruebas de CI · sin discrepancias, sin cambios en los README ni en `CHANGELOG.md` · commit único de esta tarea (ver PR) · rondas 0 · auditor no hubo · pendiente: nada
