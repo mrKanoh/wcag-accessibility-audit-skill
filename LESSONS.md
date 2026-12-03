@@ -13,3 +13,9 @@ Errors and risks found while working on this repository, with their root cause a
 - **What happened:** `npx axe examples/components/date-picker.html` in `examples/components/README.md` was changed to `npx @axe-core/cli@4.14.1 examples/components/date-picker.html` and presented as a fix. `@axe-core/cli` 4.14.1 turns an argument without a scheme into `http://<path>` (`parseUrl` in `packages/cli/src/lib/utils.ts`), so the command still did not audit the local file. Fixed by serving the folder with `python -m http.server` and passing `localhost` URLs.
 - **Cause:** only the package name and version were checked, not what the command does with its arguments.
 - **Prevention:** before presenting a changed command as a correction, check in the code or documentation of that exact version that it does what the surrounding text says, or run it.
+
+## 2026-12-02 — Alias list that did not cover every value of the column (WCAG-ALIAS-1)
+
+- **What happened:** the Spanish aliases for `legal --jurisdiction` covered the countries but not every jurisdiction of `data/legal-framework.csv` («Nueva York» returned 0 rows) nor common spellings of one already covered («EE UU» and «EE. UU» without the final dot returned 0).
+- **Cause:** the aliases were derived from the example list in the order, not by going through each distinct value of the column.
+- **Prevention:** when adding aliases, go through every distinct value of the column and test its usual forms in the other language, with and without dots and spaces.

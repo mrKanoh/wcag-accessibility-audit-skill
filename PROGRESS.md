@@ -20,7 +20,7 @@
 - Verificar con lector de pantalla, Firefox y Safari los ejemplos corregidos en WCAG-MIN-1 (región viva única del carrusel con `aria-hidden`, anuncio de los cues de AD, foco del contenedor con scroll de `data-grid.html`, nombres de los `treeitem`). Solo se probó con teclado en el navegador integrado.
 
 ## Terminados
-- 2026-12-02 WCAG-ALIAS-1 — `legal --jurisdiction` sin tildes y con nombres en español (Estados Unidos, Reino Unido, Unión Europea, Alemania…) · `tarea/wcag-alias-1` · rondas 0 · auditor pendiente · pendiente: nada
+- 2026-12-02 WCAG-ALIAS-1 — `legal --jurisdiction` sin tildes y con nombres en español (Estados Unidos, Reino Unido, Unión Europea, Alemania…) · `tarea/wcag-alias-1` · rondas 1 · auditor Opus 0/0/5, 1 pasada · pendiente: nada
 - 2026-12-02 WCAG-ALERT-1 — `role="alert"` quitado del error ya presente al cargar en el fragmento de `components.md` (forms.md y APG Alert) · `tarea/wcag-alert-1` · rondas 0 · auditor no hubo · pendiente: nada
 - 2026-12-02 WCAG-PROG-1 — filas de «Terminados» acortadas a 300 caracteres como máximo; WCAG-README-1 pasa a `progress/archivo.md` · `tarea/wcag-prog-1` · rondas 0 · auditor no hubo · pendiente: nada
 - 2026-12-02 WCAG-CCT-1 — SkillSpector 100→7 (solo LP3) para el catálogo, sin cambiar contenido WCAG · `tarea/wcag-cct-1` · rondas 1 · auditor Fable 0/1/4, 2 pasadas · pendiente: B2 wait-on sin versión, B3, B4, axe-cli sin ejecutar, LP3 (Ariel)
