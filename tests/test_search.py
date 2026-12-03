@@ -173,6 +173,52 @@ class TestTableOutput:
         assert self._legal_jurisdictions("Stat") == []
         assert self._legal_jurisdictions("Calif") == []
 
+    @pytest.mark.parametrize("query,expected", [
+        ("Estados Unidos", "United States"),
+        ("EEUU", "United States"),
+        ("EE. UU.", "United States"),
+        ("Reino Unido", "United Kingdom"),
+        ("Unión Europea", "European Union"),
+        ("Union Europea", "European Union"),
+        ("UE", "European Union"),
+        ("Alemania", "Germany"),
+        ("Francia", "France"),
+        ("Japón", "Japan"),
+        ("Japon", "Japan"),
+        ("Corea del Sur", "South Korea"),
+        ("Irlanda", "Ireland"),
+        ("Canadá", "Canada"),
+        ("Canada", "Canada"),
+        ("México", "Mexico"),
+        ("Mexico", "Mexico"),
+        ("Espana", "España"),
+        ("España", "España"),
+        ("ESPAÑA", "España"),
+        ("Perú", "Perú"),
+        ("Brasil", "Brasil"),
+        ("Argentina", "Argentina"),
+        ("Australia", "Australia"),
+        ("Colombia", "Colombia"),
+        ("India", "India"),
+        ("Israel", "Israel"),
+    ])
+    def test_legal_spanish_and_accent_insensitive_names(self, query, expected):
+        found = self._legal_jurisdictions(query)
+        assert found
+        assert all(j.startswith(expected) for j in found)
+
+    def test_legal_every_csv_jurisdiction_found_by_its_own_name(self):
+        with open(DATA / "legal-framework.csv", encoding="utf-8", newline="") as f:
+            names = {row["jurisdiction"] for row in csv.DictReader(f)}
+        for name in names:
+            assert name in self._legal_jurisdictions(name), name
+
+    def test_legal_aliases_do_not_match_by_substring(self):
+        assert self._legal_jurisdictions("Estados") == []
+        assert self._legal_jurisdictions("Unido") == []
+        assert self._legal_jurisdictions("Espa") == []
+        assert self._legal_jurisdictions("Alemani") == []
+
     def test_legal_blank_jurisdiction_matches_nothing(self):
         assert self._legal_jurisdictions("  ") == []
 

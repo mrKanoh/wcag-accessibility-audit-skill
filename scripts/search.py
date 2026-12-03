@@ -26,6 +26,7 @@ import argparse
 import os
 import io
 import re
+import unicodedata
 from pathlib import Path
 
 # Force UTF-8 output on Windows (cp1252 can't encode many a11y symbols)
@@ -380,27 +381,50 @@ def cmd_glossary(args: argparse.Namespace) -> None:
 
 # ── LEGAL FRAMEWORK ────────────────────────────────────────────────────────────
 
+# Keys and values are written already folded (see fold_text): no accents, lowercase.
 JURISDICTION_ALIASES = {
+    # English short names and English names of jurisdictions the CSV writes in Spanish
     "us": "united states",
     "usa": "united states",
     "uk": "united kingdom",
     "eu": "european union",
-    "spain": "españa",
+    "spain": "espana",
     "brazil": "brasil",
-    "peru": "perú",
+    "peru": "peru",
+    # Spanish names of jurisdictions the CSV writes in English
+    "estados unidos": "united states",
+    "eeuu": "united states",
+    "ee. uu.": "united states",
+    "ee.uu.": "united states",
+    "reino unido": "united kingdom",
+    "union europea": "european union",
+    "ue": "european union",
+    "alemania": "germany",
+    "francia": "france",
+    "japon": "japan",
+    "corea del sur": "south korea",
+    "irlanda": "ireland",
 }
+
+
+def fold_text(text: str) -> str:
+    """Lowercase and strip accents so 'España'/'Espana' and 'Perú'/'PERU' compare equal."""
+    decomposed = unicodedata.normalize("NFKD", text)
+    stripped = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return " ".join(stripped.casefold().split())
 
 
 def jurisdiction_matches(value: str, query: str) -> bool:
     """Match a jurisdiction by whole words (not substrings, so 'us' != 'Australia').
 
-    Known short names ('US', 'UK', 'EU', ...) are first resolved to the name used in the CSV.
+    Comparison ignores case and accents. Known short names and Spanish names ('US', 'UK',
+    'Reino Unido', ...) are first resolved to the name used in the CSV.
     """
-    q = query.strip().lower()
+    q = fold_text(query)
     if not q:
         return False
     q = JURISDICTION_ALIASES.get(q, q)
-    return re.search(r"(?<!\w)" + re.escape(q) + r"(?!\w)", value.lower()) is not None
+    return re.search(r"(?<!\w)" + re.escape(q) + r"(?!\w)", fold_text(value)) is not None
 
 
 def cmd_legal(args: argparse.Namespace) -> None:
@@ -597,7 +621,7 @@ def main() -> None:
 
     # legal
     p_legal = sub.add_parser("legal", help="Legal frameworks by jurisdiction")
-    p_legal.add_argument("--jurisdiction", help="Country or region (e.g. Spain, Brazil, EU, US)")
+    p_legal.add_argument("--jurisdiction", help="Country or region, in English or Spanish, accents optional (e.g. Spain, España, EU, US)")
     p_legal.add_argument("--keyword", help="Search across all fields")
     add_common_args(p_legal)
 
