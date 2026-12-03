@@ -25,3 +25,9 @@ Errors and risks found while working on this repository, with their root cause a
 - **What happened:** the EN 301 549 v4.1.1 rows were closed as «no citation found in the Official Journal» without looking for the expected date published by a regulator (the National Disability Authority of Ireland says the citation is expected on 2026-12-16). Some articles were also cited from a research pass instead of the linked source: Colombia's deadline sat in art. 8, not in a paragraph of art. 3; Ireland's reference to the Annex of Decision 2018/2048 is in Regulation 2(1), while Regulation 5 gives the presumption of conformity.
 - **Cause:** the main claim of each row was checked, but not the exact article nor the regulator's latest news.
 - **Prevention:** cite an article only after reading it in the linked source; for a standard or rule about to change, look for the regulator's announcement before closing the row.
+
+## 2026-12-03 — Activation measured from the skill's own repo (WCAG-ACT-1)
+
+- **What happened:** `run_eval.py` runs `claude -p` with `cwd` set to the project root (the folder that holds `.claude/`). Run from this repo, the model saw `SKILL.md`, `references/`, `data/` and `AGENTS.md` as project files and answered with `Glob` or `Grep` on them instead of calling the skill: 2/30 positive runs. The harness counts a first tool other than `Skill` as no activation, so the number measured «the model reads the skill's repo», not the description.
+- **Cause:** the working folder of the measured process was not checked before measuring.
+- **Prevention:** measure a skill's activation from a neutral folder outside its repo (only an empty `.claude/`, no `CLAUDE.md` or `AGENTS.md`), passing the skill with `--skill-path`. Before measuring, check the `cwd` of the subprocess and that the fake command is created in the neutral folder's `.claude/commands/`.
