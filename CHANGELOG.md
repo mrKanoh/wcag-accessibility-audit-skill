@@ -51,6 +51,7 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `examples/components/toast-notifications.html`: comment no longer calls `role="status"` a landmark.
 - `SKILL.md` §5: the tab panel example sets `tabindex="0"` on `tabpanel`, as the APG Tabs pattern asks when the first content is not focusable.
 - `templates/site-audit-workbook.md`: «three AAA entries» is said to count dataset records, not WCAG 2.2 AAA criteria.
+- `references/components.md` (WCAG-ALERT-1): the «Accessible Form Validation» fragment no longer puts `role="alert"` on the error already in the markup at load; its sentence now points to `forms.md` for when `role="alert"` or a live region applies.
 
 ### Added
 - `tests/test_internal_links.py` (WCAG-STRUCT-1): relative links and anchors in `SKILL.md`, both READMEs and `references/*.md` resolve, and every repository path quoted in `SKILL.md` exists.

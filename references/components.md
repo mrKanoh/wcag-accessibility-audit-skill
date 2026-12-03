@@ -64,9 +64,9 @@ Design guidance, not WCAG requirements (source: Heydon Pickering, *Inclusive Com
        aria-invalid="true"
        aria-describedby="email-help email-error">
 <span id="email-help">We'll never share it.</span>
-<span id="email-error" role="alert">Enter a valid email address.</span>
+<span id="email-error">Enter a valid email address.</span>
 ```
-When to validate, when to use `role="alert"`, and an error summary with focus management: [forms.md](forms.md).
+The fragment shows a field in its rendered error state: the error is already in the markup, so it has no `role="alert"`. An error added later without a focus change needs `role="alert"` or a live region; when to validate and the error summary are in [forms.md](forms.md).
 
 ### Combobox (Autocomplete)
 ```html
