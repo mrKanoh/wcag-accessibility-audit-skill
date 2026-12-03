@@ -2,6 +2,7 @@
 
 Filas que salieron de «Terminados» en `PROGRESS.md` (se conservan allí las 10 últimas), la más reciente primero.
 
+- 2026-11-15 WCAG-NORM-1 — WCAG 2.2 AA por defecto (2.1 solo si una ley lo exige), marco legal verificado a 2026-11-15 · `tarea/wcag-norm-1` · rondas 2 · auditor Opus 0/2/6, 2 pasadas · pendiente: 18 filas legales «not re-verified»; cita EN 301 549 v4.1.1 en el DOUE
 - 2026-11-14 WCAG-FIX-1 — fragmentos de código corregidos o rotulados «No compilado» · `tarea/wcag-fix-1` · rondas 1 · auditor Opus 1/4/9, 2 pasadas · pendiente: workflow de CI sin ejecutar en GitHub; fragmentos móviles y de frameworks sin compilar
 - 2026-11-09 WCAG-MIN-1 — ejemplos conformes con el APG vigente (tree-view, data-grid, carrusel, toast, reproductor) · `tarea/wcag-min-1` · rondas 1 · auditor Opus 0/1/5, 1 pasada · pendiente: lectores de pantalla, Firefox y Safari
 - 2026-11-06 WCAG-REL-1 — `.gitignore` ignora `.env.*` con excepción; `CHANGELOG.md` y `pyproject.toml` a 2.3.0 · `tarea/wcag-rel-1` · rondas 0 · auditor no hubo · pendiente: tag `v2.3.0` y release en GitHub (Ariel)
