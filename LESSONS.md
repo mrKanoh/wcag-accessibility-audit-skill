@@ -19,3 +19,9 @@ Errors and risks found while working on this repository, with their root cause a
 - **What happened:** the Spanish aliases for `legal --jurisdiction` covered the countries but not every jurisdiction of `data/legal-framework.csv` («Nueva York» returned 0 rows) nor common spellings of one already covered («EE UU» and «EE. UU» without the final dot returned 0).
 - **Cause:** the aliases were derived from the example list in the order, not by going through each distinct value of the column.
 - **Prevention:** when adding aliases, go through every distinct value of the column and test its usual forms in the other language, with and without dots and spaces.
+
+## 2026-12-02 — Legal rows closed without the regulator's current forecast and with articles cited from memory (WCAG-LEGAL-1)
+
+- **What happened:** the EN 301 549 v4.1.1 rows were closed as «no citation found in the Official Journal» without looking for the expected date published by a regulator (the National Disability Authority of Ireland says the citation is expected on 2026-12-16). Some articles were also cited from a research pass instead of the linked source: Colombia's deadline sat in art. 8, not in a paragraph of art. 3; Ireland's reference to the Annex of Decision 2018/2048 is in Regulation 2(1), while Regulation 5 gives the presumption of conformity.
+- **Cause:** the main claim of each row was checked, but not the exact article nor the regulator's latest news.
+- **Prevention:** cite an article only after reading it in the linked source; for a standard or rule about to change, look for the regulator's announcement before closing the row.

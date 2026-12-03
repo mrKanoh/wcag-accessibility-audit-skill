@@ -20,7 +20,7 @@
 - Verificar con lector de pantalla, Firefox y Safari los ejemplos corregidos en WCAG-MIN-1 (región viva única del carrusel con `aria-hidden`, anuncio de los cues de AD, foco del contenedor con scroll de `data-grid.html`, nombres de los `treeitem`). Solo se probó con teclado en el navegador integrado.
 
 ## Terminados
-- 2026-12-02 WCAG-LEGAL-1 — 17 de 18 filas legales verificadas con fuente oficial y corregidas; sin cita de EN 301 549 v4.1.1 en el DOUE a 2026-12-02 · `tarea/wcag-legal-1` · rondas 0 · auditor pendiente · pendiente: Israel
+- 2026-12-02 WCAG-LEGAL-1 — 17 de 18 filas legales verificadas con fuente oficial y corregidas; sin cita de EN 301 549 v4.1.1 en el DOUE a 2026-12-02 · `tarea/wcag-legal-1` · rondas 1 · auditor pendiente · pendiente: Israel
 - 2026-12-02 WCAG-ALIAS-1 — `legal --jurisdiction` sin tildes y con nombres en español (Estados Unidos, Reino Unido, Unión Europea, Alemania…) · `tarea/wcag-alias-1` · rondas 1 · auditor Opus 0/0/5, 1 pasada · pendiente: nada
 - 2026-12-02 WCAG-ALERT-1 — `role="alert"` quitado del error ya presente al cargar en el fragmento de `components.md` (forms.md y APG Alert) · `tarea/wcag-alert-1` · rondas 0 · auditor no hubo · pendiente: nada
 - 2026-12-02 WCAG-PROG-1 — filas de «Terminados» acortadas a 300 caracteres como máximo; WCAG-README-1 pasa a `progress/archivo.md` · `tarea/wcag-prog-1` · rondas 0 · auditor no hubo · pendiente: nada
