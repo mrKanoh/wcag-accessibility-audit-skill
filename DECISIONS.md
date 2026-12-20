@@ -19,3 +19,14 @@ Design and scope decisions already taken, with date and reason. Errors and how t
   - **D3:** the component examples table lists all 8 examples in `examples/components/`, with the pattern names from `examples/components/README.md` (combobox: from the file itself) (`references/templates-prompts-and-resources.md`).
   - **D4:** the short COGA list under alternative input methods and the full cognitive accessibility section stay apart, in the same file, each with a line pointing to the other (`references/alternative-input-and-cognitive.md`).
 - **Reason:** avoid duplicates and keep the index complete without adding new technical content.
+
+## 2026-12-20 — Project frozen; no browser extension or SaaS
+
+- **Decision:** the skill stays published as it is on main; no new features; only targeted fixes when Ariel asks; no browser extension or paid scanning SaaS.
+- **Reason:**
+  - Free tools already cover single-page and site scans: axe DevTools, WAVE, ARC Toolkit, Lighthouse; Pope Tech has a free tier of 25 pages a month.
+  - They use the same engine (axe-core) the product would use.
+  - AI-written fixes are already offered by Deque, Level Access, TestParty and BrowserStack.
+  - An automated tool cannot claim WCAG conformance; the FTC fined accessiBe USD 1 million in 2025 for that claim (https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million).
+  - In Latin America the legal duty falls mostly on the public sector, so small businesses have little reason to pay.
+- The competitor figures come from a web review by the orchestrator on 2026-12-20 and were not verified again.
