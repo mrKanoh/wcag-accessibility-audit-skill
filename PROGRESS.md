@@ -8,10 +8,8 @@
 - Rama `codex/readme-docs` y su worktree (`C:\Users\Ariel\.codex\worktrees\wcag-readme-docs\wcag-accesibility-skill`): resuelta la decisión «revisarlos primero» (WCAG-STRUCT-1). El worktree parte de `ba66639`, 54 commits detrás de `main`, y `main` ya contiene y amplía sus cambios en `README.md`, `README-es.md` y `CONTRIBUTING.md`; no se aprovechó nada. Descartar la rama y el worktree queda a tu decisión (ninguna orden los tocó).
 
 ## Pendientes
-- Los de «Para la próxima orden», abajo.
-
-## Para la próxima orden
-- Mejorar la description de `SKILL.md` (WCAG-ACT-1: 4/30 ejecuciones positivas, posible subestimación; ver «Medición de activación»): antes, volver a medir sin `CLAUDE.md` ni skills de usuario (`claude --help` de 2.1.311 documenta `--bare`, que omite el descubrimiento de `CLAUDE.md`, y `--setting-sources <user, project, local>`, sin probarlos; `--bare` solo autentica con `ANTHROPIC_API_KEY` o `apiKeyHelper`, nunca OAuth, y la ayuda de `--setting-sources` no dice que excluya `~/.claude/CLAUDE.md`; el arnés no pasa opciones extra, habría que cambiarlo) o en uso real. Positivos que fallaron: modal Vue, etiqueta gris #8a8f98, EAA Alemania/Francia, tab y dropdown, carrusel, axe-core en GitHub Actions y formulario con placeholders (0/3); checkout React y VPAT/ACR (1/3).
+- Proyecto congelado desde 2026-12-20 (decisión de Ariel, ver `DECISIONS.md`): los pendientes de esta sección no se lanzan salvo que Ariel reactive el proyecto.
+- Mejorar la description de `SKILL.md` (WCAG-ACT-1: 4/30 ejecuciones positivas, posible subestimación; ver «Medición de activación»): antes, volver a medir sin `CLAUDE.md` ni skills de usuario (probado: ni `--setting-sources` ni `CLAUDE_CONFIG_DIR` excluyen `~/.claude/CLAUDE.md`; `--bare` sin probar, exige `ANTHROPIC_API_KEY` o `apiKeyHelper`, nunca OAuth) o en uso real. Positivos que fallaron: modal Vue, etiqueta gris #8a8f98, EAA Alemania/Francia, tab y dropdown, carrusel, axe-core en GitHub Actions y formulario con placeholders (0/3); checkout React y VPAT/ACR (1/3).
 - `run_eval.py` y `utils.py` de `.claude/skills/skill-creator` no funcionan en Windows: parche en `evals/harness/` (`run_eval-windows.patch`, con instrucciones en su README); el original queda intacto.
 - Probar con lector de pantalla, Firefox y Safari los dos fragmentos probados solo con teclado en Chromium en WCAG-CONTENT-1 (resumen de errores de `references/forms.md`, ejemplo de chat de `references/ai-and-chat-interfaces.md`) y el `announce()` sin probar de `references/dynamic-content.md`.
 - `CONTRIBUTING.md:248` pide «avoid adding arbitrary line limits», en tensión con el objetivo de `SKILL.md` de menos de 500 líneas (WCAG-STRUCT-1 solo tocó las líneas 255-257 por orden).
@@ -20,6 +18,7 @@
 - Verificar con lector de pantalla, Firefox y Safari los ejemplos corregidos en WCAG-MIN-1 (región viva única del carrusel con `aria-hidden`, anuncio de los cues de AD, foco del contenedor con scroll de `data-grid.html`, nombres de los `treeitem`). Solo se probó con teclado en el navegador integrado.
 
 ## Terminados
+- 2026-12-20 WCAG-ACT-2 — detenida: ninguna opción aísla el CLAUDE.md global, activación sin re-medir · `tarea/wcag-act-2` · rondas 0 · auditor no hubo · pendiente: nada, proyecto congelado
 - 2026-12-03 WCAG-ACT-1 — arnés `run_eval.py` reparado para Windows (parche en `evals/harness/`); activación desde carpeta neutral: positivos 4/30, negativos 0/30, subestimado · `tarea/wcag-act-1` · rondas 2 · auditor Opus 0/2/4, 2 pasadas · pendiente: re-medir sin `CLAUDE.md` global
 - 2026-12-02 WCAG-LEGAL-1 — 17 de 18 filas legales verificadas con fuente oficial y corregidas; sin cita de EN 301 549 v4.1.1 en el DOUE a 2026-12-02 · `tarea/wcag-legal-1` · rondas 1 · auditor Opus 0/1/4, 2 pasadas · pendiente: Israel
 - 2026-12-02 WCAG-ALIAS-1 — `legal --jurisdiction` sin tildes y con nombres en español (Estados Unidos, Reino Unido, Unión Europea, Alemania…) · `tarea/wcag-alias-1` · rondas 1 · auditor Opus 0/0/5, 1 pasada · pendiente: nada
@@ -29,7 +28,6 @@
 - 2026-11-16 WCAG-EVALS-1 — 20 evals por significado, eval 4 rehecha; activación no concluyente (control 0/3) · commits 05cd286…c26455d · rondas 1 · auditor Opus 0/2/6, 2 pasadas · pendiente: re-medir activación
 - 2026-11-15 WCAG-CONTENT-1 — seis referencias nuevas con criterios por ID, nivel y versión; enlaces desde `SKILL.md` y README · `tarea/wcag-content-1` · rondas 1 · auditor Fable 0/1/8, 2 pasadas · pendiente: `role="alert"` en `components.md`; lector de pantalla, Firefox y Safari
 - 2026-11-15 WCAG-STRUCT-1 — `SKILL.md` de 1801 a 244 líneas como mapa por tarea, contenido movido a `references/` · `tarea/wcag-struct-1` · rondas 0 · auditor Fable 0/0/5, 1 pasada · pendiente: tensión con `CONTRIBUTING.md:248`; activación sin medir
-- 2026-11-15 WCAG-MISC-1 — `search.py legal --jurisdiction` resuelve alias y coincide por palabra completa; nodo seleccionado de `tree-view.html` con contraste · `tarea/wcag-misc-1` · rondas 1 · auditor Opus 0/1/5, 2 pasadas · pendiente: `forced-colors` sin emular; 18 filas legales sin verificar
 
 ## Medición de activación (WCAG-ACT-1)
 - Fecha 2026-12-03, `claude` 2.1.311, modelo `claude-sonnet-5-5`, 3 ejecuciones por consulta, `--timeout 60`, `--num-workers 1` (con varios, cada ejecución ve las skills falsas de las demás). Description de `SKILL.md` sin cambios. Se mide desde una carpeta neutral fuera del repo (`$LOCALAPPDATA/Temp/wcag-act-1/proj`, solo un `.claude/` vacío) con `--skill-path` al repo. Salida cruda en `evals/results/act1-neutral-*` (ignorado por Git).
